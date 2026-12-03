@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loud Paper, a demo zine and riso fair</title>
+<meta name="description" content="A design demo for a fictional two-day zine, risograph and comics fair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');try{const d=localStorage.getItem('lp-drum');if(d)document.documentElement.dataset.drum=d;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo-note">A demo site for a fictional fair. No tickets are sold here.</p>
+
+<header class="mast">
+  <div class="container">
+    <a class="mast__word" href="#main">Loud Paper</a>
+    <nav class="mast__nav" aria-label="Main">
+      <a href="#days">The days</a>
+      <a href="#sellers">Who is selling</a>
+      <a href="#there">Getting there</a>
+      <a class="btn btn--ink" href="#tickets">Tickets</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: Banner of cells, leads with the date and the place -->
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container">
+      <div class="cells hero__cells">
+        <div class="cell hero__lead fill">
+          <h1 id="hero-head">14 and 15 August. Shed&nbsp;9.</h1>
+          <p class="hero__sub">Two days of zines, riso prints and comics, sold by their makers.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="#tickets">Get a ticket</a>
+            <a class="btn" href="#sellers">See who is selling</a>
+          </div>
+        </div>
+        <div class="cell hero__count" aria-live="off">
+          <p class="label">Doors open in</p>
+          <div class="count" data-count="2027-08-14T10:00:00">
+            <p><b data-u="d">00</b><span>days</span></p>
+            <p><b data-u="h">00</b><span>hours</span></p>
+            <p><b data-u="m">00</b><span>min</span></p>
+            <p><b data-u="s">00</b><span>sec</span></p>
+          </div>
+        </div>
+        <div class="cell hero__drum">
+          <p class="label" id="drum-label">Change the ink</p>
+          <div class="drums" role="radiogroup" aria-labelledby="drum-label">
+            <button type="button" role="radio" aria-checked="true" data-drum="yellow"><span class="visually-hidden">Yellow</span></button>
+            <button type="button" role="radio" aria-checked="false" data-drum="pink"><span class="visually-hidden">Fluoro pink</span></button>
+            <button type="button" role="radio" aria-checked="false" data-drum="blue"><span class="visually-hidden">Blue</span></button>
+            <button type="button" role="radio" aria-checked="false" data-drum="orange"><span class="visually-hidden">Orange</span></button>
+            <button type="button" role="radio" aria-checked="false" data-drum="green"><span class="visually-hidden">Green</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stickers" aria-label="Stickers you can drag">
+      <button type="button" class="sticker" style="--x: 78%; --y: 30%; --r: -8deg; --fill: var(--fluo-pink)">Made by hand</button>
+      <button type="button" class="sticker" style="--x: 88%; --y: 46%; --r: 6deg; --fill: var(--fluo-blue)">Cash and card</button>
+      <button type="button" class="sticker" style="--x: 74%; --y: 60%; --r: -4deg; --fill: var(--fluo-green)">Bring a tote</button>
+    </div>
+  </section>
+
+  <!-- Marquee (swapped in for the draw's omitted band, as a requested cool element) -->
+  <div class="marquee" data-loop>
+    <div class="marquee__track" aria-hidden="true">
+      <span>Zines</span><span>Riso prints</span><span>Comics</span><span>Posters</span><span>Artist books</span><span>Badges</span><span>Tote bags</span><span>Photocopies</span>
+      <span>Zines</span><span>Riso prints</span><span>Comics</span><span>Posters</span><span>Artist books</span><span>Badges</span><span>Tote bags</span><span>Photocopies</span>
+    </div>
+    <p class="visually-hidden">On sale: zines, riso prints, comics, posters, artist books, badges, tote bags and photocopies.</p>
+    <button class="marquee__toggle" type="button" data-loop-toggle>Pause</button>
+  </div>
+
+  <!-- The days as a schedule -->
+  <section class="section" id="days" aria-labelledby="days-head">
+    <div class="container">
+      <h2 id="days-head">The days</h2>
+      <div class="switch" data-switch>
+        <div class="tabs" role="tablist" aria-label="Day">
+          <button role="tab" id="t-sat" aria-controls="p-sat" aria-selected="true">Saturday 14</button>
+          <button role="tab" id="t-sun" aria-controls="p-sun" aria-selected="false" tabindex="-1">Sunday 15</button>
+        </div>
+        <div role="tabpanel" id="p-sat" aria-labelledby="t-sat" class="sched">
+          <div class="row"><b>10:00</b><span>Doors open, all tables selling</span><em>Main hall</em></div>
+          <div class="row"><b>12:00</b><span>Live riso: watch a two-colour poster print</span><em>The print room</em></div>
+          <div class="row"><b>14:00</b><span>Make a zine in an hour, paper supplied</span><em>Long table</em></div>
+          <div class="row"><b>18:00</b><span>Doors close</span><em>Main hall</em></div>
+        </div>
+        <div role="tabpanel" id="p-sun" aria-labelledby="t-sun" class="sched" hidden>
+          <div class="row"><b>11:00</b><span>Doors open, all tables selling</span><em>Main hall</em></div>
+          <div class="row"><b>13:00</b><span>Swap table: bring one zine, take one</span><em>Long table</em></div>
+          <div class="row"><b>15:00</b><span>Comic jam, one panel each</span><em>The print room</em></div>
+          <div class="row"><b>17:00</b><span>Doors close</span><em>Main hall</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sellers as an index, set large -->
+  <section class="section section--alt" id="sellers" aria-labelledby="sellers-head">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="sellers-head">Who is selling</h2>
+        <p>Sample tables for the demo. Filter by what they make.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tables">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="zines">Zines</button>
+        <button type="button" aria-pressed="false" data-filter="riso">Riso</button>
+        <button type="button" aria-pressed="false" data-filter="comics">Comics</button>
+        <button type="button" aria-pressed="false" data-filter="posters">Posters</button>
+      </div>
+      <ol class="index">
+        <li data-tags="zines riso"><b>01</b><span class="index__name">Damp Basement Press</span><span>Riso zines about houseplants</span></li>
+        <li data-tags="comics"><b>02</b><span class="index__name">Panel Beaters</span><span>Six-page comics, one a month</span></li>
+        <li data-tags="posters riso"><b>03</b><span class="index__name">Two Drum Studio</span><span>Gig posters in pink and blue</span></li>
+        <li data-tags="zines"><b>04</b><span class="index__name">Bus Stop Quarterly</span><span>A zine written at bus stops</span></li>
+        <li data-tags="comics zines"><b>05</b><span class="index__name">Small Hours</span><span>Night-shift diary comics</span></li>
+        <li data-tags="posters"><b>06</b><span class="index__name">Cut and Paste Club</span><span>Collage posters, all one-offs</span></li>
+        <li data-tags="riso"><b>07</b><span class="index__name">Misregister</span><span>Prints that are a hair off, on purpose</span></li>
+        <li data-tags="zines comics"><b>08</b><span class="index__name">Staple Gun</span><span>Mini comics under a fiver</span></li>
+      </ol>
+      <p class="index__empty" hidden>No tables in that filter yet.</p>
+    </div>
+  </section>
+
+  <!-- Tickets: the form as the grid, prints a ticket -->
+  <section class="section" id="tickets" aria-labelledby="tickets-head">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="tickets-head">Tickets</h2>
+        <p>Sample prices. Under 16s go free.</p>
+      </div>
+      <div class="ticketing">
+        <form class="cells tform" data-ticket novalidate>
+          <fieldset class="cell tform__days">
+            <legend class="label">Which day</legend>
+            <div class="choices">
+              <input type="radio" name="day" id="d1" value="Saturday" data-price="6" checked><label for="d1"><b>Sat</b><span>£6</span></label>
+              <input type="radio" name="day" id="d2" value="Sunday" data-price="6"><label for="d2"><b>Sun</b><span>£6</span></label>
+              <input type="radio" name="day" id="d3" value="Weekend" data-price="10"><label for="d3"><b>Both</b><span>£10</span></label>
+            </div>
+          </fieldset>
+          <div class="cell tform__qty">
+            <p class="label" id="qty-label">How many</p>
+            <div class="stepper" role="group" aria-labelledby="qty-label">
+              <button type="button" data-step="-1" aria-label="One fewer">−</button>
+              <output data-qty>1</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <div class="cell tform__name">
+            <label class="label" for="tname">Name on the ticket</label>
+            <input id="tname" name="name" type="text" autocomplete="name" maxlength="28" required>
+            <p class="help" aria-live="polite" data-thelp></p>
+          </div>
+          <div class="cell tform__total">
+            <p class="label">Total</p>
+            <p class="total" data-total>£6</p>
+            <button class="btn btn--ink" type="submit">Print my ticket</button>
+          </div>
+        </form>
+        <figure class="ticket" aria-live="polite">
+          <div class="ticket__top fill">
+            <p class="ticket__brand">Loud Paper</p>
+            <p class="ticket__day" data-tday>Saturday</p>
+          </div>
+          <div class="ticket__body">
+            <p class="ticket__name" data-tname>Your name here</p>
+            <p class="ticket__meta"><span data-tqty>1 ticket</span>, Shed 9, Canal Yard</p>
+            <div class="barcode" data-bars aria-hidden="true"></div>
+            <p class="ticket__no" data-tno>No. 0000</p>
+          </div>
+          <figcaption class="ticket__note">A demo ticket. Nothing is booked or charged.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- The place and how to get there -->
+  <section class="section section--alt" id="there" aria-labelledby="there-head">
+    <div class="container">
+      <h2 id="there-head" class="sec-title">Getting there</h2>
+      <div class="cells bento">
+        <div class="cell bento__lead">
+          <p class="big">Shed 9, Canal Yard</p>
+          <p>A fictional venue for the demo: a long brick shed by the water, one floor, step-free.</p>
+        </div>
+        <figure class="cell bento__photo" data-slot="place" data-alt="An open handmade booklet lying on patterned papers">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Everyday_joy_zine_making.jpg/1280px-Everyday_joy_zine_making.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Everyday_joy_zine_making.jpg/960px-Everyday_joy_zine_making.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Everyday_joy_zine_making.jpg/1280px-Everyday_joy_zine_making.jpg 1280w" sizes="(min-width: 60rem) 40vw, 100vw" width="5208" height="3472" alt="An open handmade booklet lying on patterned papers" style="object-position: 45% 50%" loading="lazy">
+        </figure>
+        <div class="cell fact"><b>Train</b><span>Ten minutes on foot from the station</span></div>
+        <div class="cell fact fact--ink"><b>Bike</b><span>Racks inside the gate</span></div>
+        <div class="cell fact"><b>Food</b><span>Two vans in the yard</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close: mailing list for the next edition -->
+  <section class="section" aria-labelledby="list-head">
+    <div class="container">
+      <form class="cells signup" data-endpoint="" novalidate>
+        <div class="cell signup__head fill">
+          <h2 id="list-head">Hear about 2028 first</h2>
+        </div>
+        <div class="cell signup__field">
+          <label class="label" for="email">Email address</label>
+          <div class="signup__row">
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <button class="btn btn--ink" type="submit">Send me the date</button>
+          </div>
+          <p class="help" id="email-help" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__statement">Made on paper. <span>Sold by hand.</span></p>
+    <div class="footer__row">
+      <nav aria-label="Footer"><a href="#days">The days</a> <a href="#sellers">Who is selling</a> <a href="#tickets">Tickets</a></nav>
+      <p class="footer__credit">Loud Paper is a fictional fair made up for a design demo. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Everyday_joy_zine_making.jpg">Fhwatson</a> (CC BY 4.0, Wikimedia Commons).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
